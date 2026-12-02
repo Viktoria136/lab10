@@ -1,0 +1,47 @@
+import math
+import tkinter as tk
+from tkinter import messagebox
+def triangle(a, b, c):
+    if min(a, b, c) <= 0:
+        raise ValueError("Сторони мають бути додатними")
+    if a + b <= c or a + c <= b or b + c <= a:
+        raise ValueError("Трикутник з такими сторонами не існує")
+    p = (a + b + c) / 2
+    s = math.sqrt(p * (p - a) * (p - b) * (p - c))
+    r = s / p
+    w = math.sqrt(b * c * ((b + c) ** 2 - a ** 2)) / (b + c)
+    return w, r
+def calculate(event=None):
+    try:
+        a = float(entry_a.get().replace(",", "."))
+        b = float(entry_b.get().replace(",", "."))
+        c = float(entry_c.get().replace(",", "."))
+        w, r = triangle(a, b, c)
+        label_w.config(text=f"Бісектриса w_α = {w:.4f} см")
+        label_r.config(text=f"Радіус вписаного кола r = {r:.4f} см")
+    except ValueError as e:
+        if "could not convert" in str(e):
+            messagebox.showerror("Помилка", "Введіть коректні числові значення сторін!")
+        else:
+            messagebox.showerror("Помилка", str(e))
+root = tk.Tk()
+root.title("Проєкт «Трикутник»")
+root.geometry("400x300")
+tk.Label(root, text="Довжини сторін трикутника, см").place(x=100, y=10)
+tk.Label(root, text="a =").place(x=60, y=45)
+tk.Label(root, text="b =").place(x=60, y=80)
+tk.Label(root, text="c =").place(x=60, y=115)
+entry_a = tk.Entry(root); entry_a.place(x=100, y=45)
+entry_b = tk.Entry(root); entry_b.place(x=100, y=80)
+entry_c = tk.Entry(root); entry_c.place(x=100, y=115)
+entry_a.insert(0, "21,8"); entry_b.insert(0, "24,9"); entry_c.insert(0, "30,6")
+entry_a.focus()
+button = tk.Button(root, text="Обчислити")
+button.place(x=150, y=155)
+button.bind("<Button-1>", calculate)
+root.bind("<Return>", calculate)
+label_w = tk.Label(root, text="Бісектриса w_α =")
+label_w.place(x=60, y=205)
+label_r = tk.Label(root, text="Радіус вписаного кола r =")
+label_r.place(x=60, y=235)
+root.mainloop()

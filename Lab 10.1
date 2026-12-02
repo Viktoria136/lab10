@@ -1,0 +1,44 @@
+import math
+import tkinter as tk
+from tkinter import messagebox
+def calc_f(a, b, c):
+    d = b ** 2 + 4 * a * c
+    if a == 0:
+        raise ZeroDivisionError("a не може дорівнювати 0")
+    if d < 0:
+        raise ValueError("Підкореневий вираз b² + 4ac від'ємний")
+    return (-b - math.sqrt(d)) / (2 * a) + abs(c)
+def calculate(event=None):
+    try:
+        a = float(entry_a.get().replace(",", "."))
+        b = float(entry_b.get().replace(",", "."))
+        c = float(entry_c.get().replace(",", "."))
+        f = calc_f(a, b, c)
+        label_result.config(text=f"f = {f:.4f}")
+    except ValueError as e:
+        if "could not convert" in str(e):
+            messagebox.showerror("Помилка", "Введіть коректні числові значення a, b, c!")
+        else:
+            messagebox.showerror("Помилка", str(e))
+    except ZeroDivisionError as e:
+        messagebox.showerror("Помилка", str(e))
+root = tk.Tk()
+root.title("Проєкт «Функція»")
+root.geometry("420x260")
+tk.Label(root, text="f = (−b − √(b² + 4ac)) / (2a) + |c|").grid(
+    row=0, column=0, columnspan=2, padx=10, pady=10)
+tk.Label(root, text="Введіть a:").grid(row=1, column=0, padx=10, pady=5, sticky="e")
+tk.Label(root, text="Введіть b:").grid(row=2, column=0, padx=10, pady=5, sticky="e")
+tk.Label(root, text="Введіть c:").grid(row=3, column=0, padx=10, pady=5, sticky="e")
+entry_a = tk.Entry(root); entry_a.grid(row=1, column=1, padx=10, pady=5)
+entry_b = tk.Entry(root); entry_b.grid(row=2, column=1, padx=10, pady=5)
+entry_c = tk.Entry(root); entry_c.grid(row=3, column=1, padx=10, pady=5)
+entry_a.insert(0, "5"); entry_b.insert(0, "9"); entry_c.insert(0, "-2,5")
+entry_a.focus()
+button = tk.Button(root, text="Обчислити")
+button.grid(row=4, column=0, columnspan=2, padx=10, pady=10)
+button.bind("<Button-1>", calculate)
+root.bind("<Return>", calculate)
+label_result = tk.Label(root, text="Результат:")
+label_result.grid(row=5, column=0, columnspan=2, padx=10, pady=5)
+root.mainloop()
